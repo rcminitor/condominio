@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b5d63">
+<title>Condomínio</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1416);--ink:light-dark(#14161a,#eef3f3);--mut:light-dark(#5d6670,#9fb0b2);--tl:#0b5d63;--tl2:light-dark(#e7f1f1,#15292b);--line:light-dark(#e3e7ea,#24383a);--card:light-dark(#f6f9f9,#121e20);--yel:#e8b21a;--ok:light-dark(#1d6b3a,#7fd39c);--wa:#1f8f4e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,6vw,44px)}h2{font-size:24px;margin-bottom:12px}h3{font-size:18px}
+.band{padding:clamp(20px,4vw,44px) max(5vw,16px)}.wrap{max-width:960px;margin:0 auto}
+.small{font-size:13px;color:var(--mut)}
+a{color:var(--tl)}
+.btn{font:600 16px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:2px solid var(--tl);background:var(--tl);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn.wa{background:var(--wa);border-color:var(--wa)}
+.btn.sec{background:transparent;color:var(--tl)}
+.btn:focus-visible,a:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--tl);color:#fff}
+.top .small{color:#cfe3e3}
+.top a{color:#fff}
+</style>
+<header class="band top"><div class="wrap">
+  <p class="small" id="crumb">Manutenção e avisos</p>
+  <h1 id="tit">Carregando…</h1>
+  <p id="sub" class="small"></p>
+</div></header>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.card{display:block;border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--card);color:var(--ink);text-decoration:none}
+.card:hover{border-color:var(--tl)}
+.bar{height:8px;border-radius:4px;background:var(--line);margin:10px 0 6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--tl)}
+.val{font-size:22px;font-weight:700;color:var(--tl);white-space:nowrap}
+.av{border-left:4px solid var(--yel);padding:8px 0 8px 12px;margin-bottom:12px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.steps li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px}
+.dot{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;border:2px solid var(--line);color:var(--mut)}
+.feito .dot{background:var(--ok);border-color:var(--ok);color:#fff}.andamento .dot{background:var(--yel);border-color:var(--yel);color:#14161a}
+.st{font-size:13px;color:var(--mut);white-space:nowrap}
+table{width:100%;border-collapse:collapse}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:600}
+.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.esc{background:var(--tl2)}
+.tag{display:inline-block;background:var(--tl);color:#fff;border-radius:4px;padding:0 6px;font-size:12px;font-weight:600}
+.aps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.ap{border:2px solid var(--line);border-radius:10px;padding:8px;text-align:center}
+.ap b{display:block;font-size:18px}.ap span{font-size:12px;color:var(--mut)}
+.ap.pg{border-color:var(--ok)}.ap.pg span{color:var(--ok)}.ap.no{border-color:#c0392b}.ap.no span{color:#c0392b}
+.pz{display:inline-block;margin-top:8px;font-size:13px;font-weight:600;padding:2px 8px;border-radius:6px;background:var(--tl2)}.pz.no{color:#fff;background:#c0392b}.pz.ag{color:#14161a;background:var(--yel)}.pz.pg{color:var(--ok)}
+.lst{list-style:none;padding:0;margin:0;display:grid;gap:10px}.lst li{border-bottom:1px solid var(--line);padding-bottom:10px}
+.andar{font-size:13px;color:var(--mut);margin:12px 0 4px}
+.emp{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.emp div{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+select,textarea{font:16px Inter,sans-serif;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:100px;resize:vertical}
+.sg{display:grid;gap:8px;max-width:620px}
+.alt{background:var(--card)}
+@media(max-width:600px){.steps li{grid-template-columns:34px minmax(0,1fr)}.steps .st{grid-column:2}.stack thead{display:none}.stack tr{display:grid;padding-block:8px}.stack td{border:0;padding:2px 0;text-align:left}.stack td[data-l]::before{content:attr(data-l);color:var(--mut)}}
+</style>
+<main id="app"></main>
+
+<footer class="band small"><div class="wrap">Site atualizado pelo síndico. Toda informação também é enviada no grupo do WhatsApp; quem não usa o site não perde nada.</div></footer>
+
+<script src="dados.js"></script>
+<script>
+{
+const D=window.DADOS||{};
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl=n=>Number(n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const okUrl=u=>/^https:\/\//.test(String(u||''));
+const ST={feito:'Concluído',andamento:'Em andamento',pendente:'Pendente'};
+const P=Array.isArray(D.projetos)?D.projetos:[];
+const AND=Array.isArray(D.andares)?D.andares:[];
+const APS=AND.flatMap(a=>a.aptos||[]);
+const nA=Math.max(1,APS.length);
+const base=location.href.split('#')[0];
+const waTo=(t,num)=>'https://wa.me/'+(num?String(num).replace(/\D/g,''):'')+'?text='+encodeURIComponent(t);
+
+const parseBR=t=>{const m=/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(String(t||'').trim());return m?new Date(+m[3],+m[2]-1,+m[1]):null};
+const fmtBR=d=>d.toLocaleDateString('pt-BR');
+function prazo(p){
+  const n=Number(p.periodicidade)||0,u=parseBR(p.ultima);
+  if(!n)return null;
+  if(!u){const st=String(p.situacao||'').toLowerCase();return st==='em dia'?{txt:'Em dia',cls:'pg',dias:1e8,ok:1}:st==='atrasado'?{txt:'Atrasado',cls:'no',dias:-1e8,ok:1}:{txt:'Falta informar a data do último serviço',cls:'',dias:1e9}}
+  const prox=new Date(u);prox.setMonth(prox.getMonth()+n);
+  const hoje=new Date();hoje.setHours(0,0,0,0);
+  const dias=Math.round((prox-hoje)/864e5);
+  return{prox,dias,txt:dias<0?`Vencido desde ${fmtBR(prox)}`:dias<=30?`Vence em ${fmtBR(prox)}`:`Próximo: ${fmtBR(prox)}`,cls:dias<0?'no':dias<=30?'ag':'pg'};
+}
+const cada=n=>n%12===0?(n===12?'todo ano':`a cada ${n/12} anos`):`a cada ${n} meses`;
+function info(p){
+  const et=p.etapas||[];const feitas=et.filter(e=>e.status==='feito').length;
+  const atual=et.find(e=>e.status==='andamento')||et.find(e=>e.status!=='feito');
+  const orc=p.orcamentos||[];const vs=orc.map(o=>Number(o.valor)||0);
+  const esc_=orc[p.escolhido];
+  let valor=null,faixa=null;
+  if(esc_)valor=(Number(esc_.valor)||0)/nA;else if(vs.length)faixa=[Math.min(...vs)/nA,Math.max(...vs)/nA];
+  const au=p.autorizacoes||{};const sim=APS.filter(a=>au[a]==='sim').length,nao=APS.filter(a=>au[a]==='nao').length;
+  return{et,feitas,atual,orc,esc_,valor,faixa,sim,nao,agu:APS.length-sim-nao};
+}
+function valorTxt(i){return i.valor!=null?brl(i.valor):i.faixa?(i.faixa[0]===i.faixa[1]?brl(i.faixa[0]):brl(i.faixa[0])+' a '+brl(i.faixa[1])):'Sem orçamento ainda'}
+function resumo(p){
+  const i=info(p);
+  let t=`*${p.nome}* (${D.condominio||'Condomínio'})\n`;
+  t+=`Andamento: ${i.feitas} de ${i.et.length} etapas concluídas`+(i.atual?` · agora: ${i.atual.nome}`:'')+'\n';
+  t+=`Valor por apartamento: ${valorTxt(i)}`+(i.esc_?` (empresa: ${i.esc_.empresa})`:i.faixa?' (previsão)':'')+'\n';
+  if(i.sim||i.nao)t+=`Autorizações: ${i.sim} sim, ${i.nao} não, ${i.agu} aguardando resposta\n`;
+  return t+`Detalhes: ${base}#${p.id}`;
+}
+function resumoGeral(){
+  let t=`*${D.condominio||'Condomínio'} – resumo (${D.atualizado||''})*\n`;
+  P.filter(p=>!p.futuro).forEach(p=>{const i=info(p),z=prazo(p);t+=`\n• ${p.nome}: `+(z&&(z.ok||z.prox)?z.txt+' · ':'')+valorTxt(i)});
+  const f=P.filter(p=>p.futuro);if(f.length)t+=`\n\nPara o futuro: ${f.map(p=>p.nome).join(', ')}`;
+  return t+`\n\nSite: ${base}`;
+}
+
+function home(){
+  document.title=D.condominio||'Condomínio';
+  tit.textContent=D.condominio||'Condomínio';crumb.textContent='Manutenção e avisos';
+  sub.textContent=`${nA} apartamentos · atualizado em ${D.atualizado||'–'}`;
+  const av=(D.avisos||[]).map(a=>`<div class="av"><div class="small">${esc(a.data)}</div><div>${esc(a.texto)}</div><a class="small" href="${esc(waTo(`*Aviso – ${D.condominio||''}* (${a.data||''})\n${a.texto||''}\n\n${base}`))}" target="_blank" rel="noopener">Enviar este aviso no WhatsApp</a></div>`).join('')||'<p class="small">Nenhum aviso no momento.</p>';
+  const fut=P.filter(p=>p.futuro);
+  const futH=fut.map(p=>`<li><a href="#${esc(p.id)}">${esc(p.nome)}</a><br><span class="small">${esc(p.resumo)}</span></li>`).join('');
+  const cards=P.filter(p=>!p.futuro).map(p=>{const i=info(p);const pc=i.et.length?Math.round(i.feitas/i.et.length*100):0;const pz=prazo(p);const ok=i.et.length&&i.feitas===i.et.length;const semEt=!i.et.length;return `<a class="card" href="#${esc(p.id)}"><h3>${esc(p.nome)} ${ok?'<span class="tag">Concluído</span>':''}</h3><div class="small">${esc(p.resumo)}</div>${semEt?'<div class="small" style="margin-top:8px">Nenhum serviço em andamento</div>':`<div class="bar"><i style="width:${pc}%"></i></div><div class="small">${i.feitas} de ${i.et.length} etapas${i.atual?' · '+esc(i.atual.nome):''}</div>`}${i.valor!=null||i.faixa?`<div class="val">${esc(valorTxt(i))}</div><div class="small">por apartamento${i.valor==null?' (previsão)':''}</div>`:'<div class="small">Sem orçamento ainda</div>'}${pz&&(pz.prox||pz.ok)?`<div class="pz ${pz.cls}">${esc(pz.txt)}</div>`:''}</a>`}).join('');
+  const prox=P.map(p=>({p,z:prazo(p)})).filter(x=>x.z).sort((a,b)=>a.z.dias-b.z.dias);
+  const proxH=prox.length?`<ul class="lst">${prox.map(x=>`<li><a href="#${esc(x.p.id)}">${esc(x.p.nome)}</a> <span class="small">(${cada(Number(x.p.periodicidade))})</span><br><span class="pz ${x.z.cls}">${esc(x.z.txt)}</span></li>`).join('')}</ul>`:'';
+  const em=(D.emergencia||[]).map(e=>`<a class="btn sec" href="tel:${esc(String(e.tel).replace(/[^\d+]/g,''))}">${esc(e.nome)} ${esc(e.tel)}</a>`).join(' ');
+  app.innerHTML=`<section class="band"><div class="wrap"><h2>Avisos</h2>${av}</div></section>
+  <section class="band"><div class="wrap"><h2>Manutenções periódicas</h2>${proxH}</div></section>
+  <section class="band alt"><div class="wrap"><h2>Serviços do prédio</h2><div class="cards">${cards}</div>
+  ${futH?`<h2 style="margin-top:28px">Para o futuro</h2><ul class="lst">${futH}</ul>`:''}
+  <div class="row" style="margin-top:16px"><a class="btn wa" href="${esc(waTo(resumoGeral()))}" target="_blank" rel="noopener">Enviar resumo geral no WhatsApp</a></div></div></section>
+  ${sugestao(null)}
+  ${em?`<section class="band alt"><div class="wrap"><h2>Emergência</h2><div class="row">${em}</div></div></section>`:''}`;
+  ligarSug();
+}
+
+function detalhe(p){
+  const i=info(p);
+  document.title=p.nome;tit.textContent=p.nome;
+  crumb.innerHTML='<a href="#">← Voltar</a>';
+  const pz=prazo(p);sub.textContent=`${p.resumo||''}`+(Number(p.periodicidade)?` Fazer ${cada(Number(p.periodicidade))}.`:'')+(p.ultima?` Último: ${p.ultima}.`:'')+(pz&&pz.prox?` Próximo: ${fmtBR(pz.prox)}.`:'');
+  const steps=i.et.map((e,k)=>{const s=ST[e.status]?e.status:'pendente';return `<li class="${s}"><span class="dot">${s==='feito'?'✓':k+1}</span><span>${esc(e.nome)}</span><span class="st">${ST[s]}</span></li>`}).join('');
+  const orc=i.orc.length?`<table class="stack"><thead><tr><th>Empresa</th><th class="n">Total</th><th class="n">Por apto</th></tr></thead><tbody>${i.orc.map((o,k)=>`<tr class="${k===p.escolhido?'esc':''}"><td><b>${esc(o.empresa)}</b> ${k===p.escolhido?'<span class="tag">Escolhida</span>':o.tipo?`<span class="small">(${esc(o.tipo)})</span>`:''}<br><span class="small">${esc(o.detalhe)}</span></td><td class="n" data-l="Total: ">${brl(o.valor)}</td><td class="n" data-l="Por apartamento: "><b>${brl((Number(o.valor)||0)/nA)}</b></td></tr>`).join('')}</tbody></table>`:'<p class="small">Ainda sem orçamentos.</p>';
+  const au=p.autorizacoes||{};
+  const AU={sim:['Autorizou','pg'],nao:['Não autorizou','no']};
+  const rat=AND.map(a=>`<div class="andar">${esc(a.nome)}</div><div class="aps">${(a.aptos||[]).map(x=>{const r=AU[au[x]]||['Aguardando','ag'];return `<div class="ap ${r[1]}"><b>${esc(x)}</b><span>${r[0]}</span></div>`}).join('')}</div>`).join('');
+  const docs=(p.documentos||[]).filter(d=>d&&d.arquivo&&!/^(javascript|data):/i.test(d.arquivo));
+  const docH=docs.length?docs.map(d=>`<a class="btn sec" href="${esc(d.arquivo)}" target="_blank" rel="noopener">📄 ${esc(d.nome||'Documento')}</a>`).join(' '):'<p class="small">Nenhum documento anexado ainda.</p>';
+  const pedido=`*${p.nome}* (${D.condominio||'Condomínio'})\n`+(i.esc_?`Empresa: ${i.esc_.empresa}\nValor por apartamento: ${brl(i.valor)}\n`:`Valor por apartamento: ${valorTxt(i)} (previsão)\n`)+`\nVocê autoriza? Responda *SIM* ou *NÃO* com o número do seu apartamento.\nDetalhes: ${base}#${p.id}`;
+  const cont=(p.contatos||[]).length?`<section class="band"><div class="wrap"><h2>Empresas para orçamento</h2><div class="emp">${p.contatos.map(c=>`<div><b>${esc(c.nome)}</b><br><span class="small">${esc(c.info)}</span>${okUrl(c.site)?`<br><a href="${esc(c.site)}" target="_blank" rel="noopener">site</a>`:''}</div>`).join('')}</div></div></section>`:'';
+  const notas=(p.notas||[]).length?`<section class="band"><div class="wrap"><h2>Bom saber</h2>${p.notas.map(n=>`<p>${esc(n)}</p>`).join('')}</div></section>`:'';
+  app.innerHTML=`<section class="band"><div class="wrap">
+    <div class="row" style="margin-bottom:18px"><div><div class="small">Valor por apartamento${i.valor==null&&i.faixa?' (previsão)':''}</div><div class="val" style="font-size:34px">${esc(valorTxt(i))}</div></div></div>
+    <a class="btn wa" href="${esc(waTo(resumo(p)))}" target="_blank" rel="noopener">Enviar no WhatsApp</a>
+  </div></section>
+  <section class="band alt"><div class="wrap"><h2>Andamento</h2><ol class="steps">${steps}</ol></div></section>
+  <section class="band"><div class="wrap"><h2>Orçamentos</h2>${orc}</div></section>
+  <section class="band alt"><div class="wrap"><h2>Autorização dos ${nA} apartamentos</h2><p><b>${i.sim} autorizaram · ${i.nao} não autorizaram · ${i.agu} aguardando resposta</b></p>${rat}
+  <div class="row" style="margin-top:14px"><a class="btn wa" href="${esc(waTo(pedido))}" target="_blank" rel="noopener">Pedir autorização no WhatsApp</a></div>
+  <p class="small">A autorização é dada pelo WhatsApp. O síndico junta as respostas num documento e anexa abaixo.</p></div></section>
+  <section class="band"><div class="wrap"><h2>Documentos</h2><div class="row">${docH}</div></div></section>
+  ${cont}${notas}${sugestao(p)}`;
+  ligarSug();
+}
+
+function sugestao(p){
+  const temas=p?`<input type="hidden" id="tema" value="${esc(p.nome)}">`:`<label class="small" for="tema">Assunto</label><select id="tema"><option>Geral</option>${P.map(x=>`<option>${esc(x.nome)}</option>`).join('')}</select>`;
+  return `<section class="band ${p?'alt':''}"><div class="wrap"><h2>Mandar sugestão ou dúvida</h2><div class="sg">
+  <label class="small" for="sa">Seu apartamento</label><select id="sa">${APS.map(a=>`<option>${esc(a)}</option>`).join('')}</select>
+  ${temas}
+  <label class="small" for="st">Mensagem</label><textarea id="st" placeholder="Escreva aqui…"></textarea>
+  <div class="row"><a class="btn wa" id="wa" href="#" target="_blank" rel="noopener">Enviar pelo WhatsApp</a></div>
+  <p class="small">${D.whatsappSindico?'A mensagem vai para o WhatsApp do síndico.':'O WhatsApp abre com a mensagem pronta; escolha o grupo do prédio.'}</p></div></div></section>`;
+}
+function ligarSug(){
+  const upd=()=>{const t=`*Sugestão – ${document.getElementById('tema').value}* (apto ${document.getElementById('sa').value})\n${document.getElementById('st').value.trim()}`;document.getElementById('wa').href=waTo(t,D.whatsappSindico)};
+  ['sa','tema','st'].forEach(id=>{const e=document.getElementById(id);if(e){e.addEventListener('input',upd);e.addEventListener('change',upd)}});
+  upd();
+}
+
+const tit=document.getElementById('tit'),sub=document.getElementById('sub'),crumb=document.getElementById('crumb'),app=document.getElementById('app');
+function route(){const id=location.hash.slice(1);const p=P.find(x=>x.id===id);p?detalhe(p):home();scrollTo(0,0)}
+if(!window.DADOS){tit.textContent='Não foi possível carregar os dados';app.innerHTML='<section class="band"><div class="wrap">Verifique se o arquivo dados.js está na mesma pasta.</div></section>'}
+else{addEventListener('hashchange',route);route()}
+}
+</script>
+</body>
+</html>
