@@ -11,6 +11,7 @@
 // autorizacoes: resposta de cada apartamento no WhatsApp:
 //   "sim" = autorizou, "nao" = não autorizou. Quem não está na lista aparece como "aguardando".
 //   ex.: { "101": "sim", "203": "nao" }
+// contatos: tels = telefones; whatsapp = número do WhatsApp (opcional)
 // documentos: arquivos anexados (coloque o PDF na pasta documentos/ do repositório)
 //   ex.: [{ nome: "Autorizações dos moradores", arquivo: "documentos/extintores-autorizacoes.pdf" }]
 // Não coloque nomes nem telefones de moradores aqui nem nos documentos: o site é público.
@@ -89,12 +90,20 @@ window.DADOS = {
       autorizacoes: {},
       documentos: [],
       contatos: [
-        { nome: "Ceará Extintores", info: "(85) 3235-1459 · (85) 99852-0016" },
-        { nome: "Ultratec Extintores", info: "(85) 3235-8310", site: "https://www.ultratecextintores.com.br/" },
-        { nome: "Fontal Extintores", info: "R. Dona Mendinha, 999 – Álvaro Weyne", site: "https://fontalextintores.com.br/" },
-        { nome: "Extinfogo", info: "R. Mal. Deodoro, 1500 – Benfica", site: "https://extinfogo.com.br/" },
-        { nome: "Ceforse", info: "Orçamento pelo site", site: "https://ceforse.com.br/" },
-        { nome: "Barreto Extintores", info: "Caucaia · empresa da etiqueta atual do CO₂" }
+        { nome: "Ceará Extintores", info: "R. Maria José Teixeira, 706 – Quintino Cunha",
+          tels: ["(85) 3235-1459", "(85) 99852-0016"] },
+        { nome: "Fontal Extintores", info: "R. Dona Mendinha, 999 – Álvaro Weyne · seg a sex, 7h30–17h30",
+          tels: ["(85) 3038-1010", "(85) 98887-0340"], whatsapp: "(85) 98887-0340", site: "https://fontalextintores.com.br/" },
+        { nome: "Extinfogo", info: "Av. Alberto Craveiro, 1153 – Boa Vista",
+          tels: ["(85) 3295-2020", "(85) 98685-3083"], site: "https://extinfogo.com.br/" },
+        { nome: "Ceforse", info: "Centro",
+          tels: ["(85) 3045-9957", "(85) 98967-7803"], whatsapp: "(85) 98967-7803", site: "https://ceforse.com.br/" },
+        { nome: "Ultratec Extintores", info: "Busca e entrega em Fortaleza e região",
+          tels: ["(85) 3235-8310"], site: "https://www.ultratecextintores.com.br/" },
+        { nome: "Fortaleza Extintores", info: "Vila Velha",
+          tels: ["(85) 3282-5790"] },
+        { nome: "Barreto Extintores", info: "Caucaia · empresa da etiqueta atual do CO₂",
+          tels: ["(85) 3237-1038", "(85) 3237-0043"] }
       ],
       notas: [
         "Os valores são previsões, baseadas em preços que empresas de Fortaleza cobraram de órgãos públicos. Para 8 extintores pode sair um pouco mais caro.",
